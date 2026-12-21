@@ -1640,9 +1640,10 @@ async def refresh_published_metrics():
 def _upload_description(disclaimer: str) -> str:
     """설명란: 텐배거 링크 + (템플릿 사진을 썼다면) 사진 출처 + 면책 문구."""
     parts = []
-    site = os.getenv("TENBAGGER_PUBLIC_URL") or os.getenv("TENBAGGER_API_BASE", "")
-    if site and shorts_template.CTX.get("ticker"):
-        parts.append(f"텐배거에서 {shorts_template.CTX.get('name', '')} 분석 보기: {site.rstrip('/')}/index.html?ticker={shorts_template.CTX['ticker']}")
+    site = os.getenv("TENBAGGER_PUBLIC_URL") or os.getenv("TENBAGGER_API_BASE", "") or "https://tenbagger-production.up.railway.app"
+    ticker = shorts_template.CTX.get("ticker", "")
+    utm = f"utm_source=yt_shorts&utm_medium=video&utm_campaign=shorts&utm_content={ticker or 'general'}"
+    parts.append(f"근거와 아직 확인 안 된 고리는 여기서 볼 수 있어요 → {site.rstrip('/')}/v2.html?{utm}")
     credit = shorts_template.photo_credit_line()
     if credit:
         parts.append(credit)
